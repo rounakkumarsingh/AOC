@@ -1,8 +1,8 @@
-// package day01
+// Package day01
 package day01
 
 import (
-	"AOC2026/internal/aocutil"
+	"aoc2026/internal/aocutil"
 	"errors"
 )
 

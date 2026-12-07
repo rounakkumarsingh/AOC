@@ -1,7 +1,7 @@
 package main
 
 import (
-	"AOC2026/internal/day01"
+	"aoc2026/internal/day01"
 	"flag"
 	"fmt"
 	"os"
