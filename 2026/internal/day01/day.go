@@ -1,7 +1,11 @@
 package day01
 
+import (
+	"errors"
+)
+
 func Part1(input string) (int, error) {
-	values, err := ParseIntList(string)
+	values, err := aocutil.IntLines(input)
 	if err != nil {
 		panic(err)
 	}
@@ -30,13 +34,13 @@ func Part1(input string) (int, error) {
 	}
 
 	if len(top) < 3 {
-		return 0
+		return 0, errors.New("Need atleast 3 unique values")
 	}
 
-	return top[0] * top[1] * top[2]
+	return top[0] * top[1] * top[2], nil
 }
 
-func Part2(values []int) int {
+func Part2(values []int) (int, error) {
 	counter := make(map[int]int)
 
 	for _, v := range values {
@@ -62,8 +66,8 @@ func Part2(values []int) int {
 	}
 
 	if len(top) < 3 {
-		return 0
+		return 0, errors.New("Need atleast 3 unique values")
 	}
 
-	return top[0] * top[1] * top[2]
+	return top[0] * top[1] * top[2], nil
 }
