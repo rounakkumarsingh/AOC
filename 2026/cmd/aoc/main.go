@@ -16,10 +16,10 @@ func main() {
 	path := *input
 
 	if path == "" {
-		path = fmt.Sprintf("inputs/day%02d.txt", *day)
+		path = fmt.Sprintf("inputs/day%02d.in", *day)
 
 		if *sample {
-			path = fmt.Sprintf("inputs/day%02d_sample.txt", *day)
+			path = fmt.Sprintf("inputs/day%02d_sample.in", *day)
 		}
 	}
 
