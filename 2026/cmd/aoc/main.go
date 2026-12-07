@@ -1,10 +1,11 @@
 package main
 
 import (
-	"aoc2026/internal/day01"
 	"flag"
 	"fmt"
 	"os"
+
+	"aoc2026/internal/day02"
 )
 
 func main() {
@@ -30,13 +31,13 @@ func main() {
 	}
 
 	switch *day {
-	case 1:
-		p1, err := day01.Part1(string(data))
+	case 2:
+		p1, err := day02.Part1(string(data))
 		if err != nil {
 			panic(err)
 		}
 
-		p2, err := day01.Part2(string(data))
+		p2, err := day02.Part2(string(data))
 		if err != nil {
 			panic(err)
 		}
