@@ -3,6 +3,7 @@ package aocutil
 
 import (
 	"bufio"
+	"errors"
 	"strconv"
 	"strings"
 )
@@ -55,4 +56,31 @@ func ParseLines[T any](
 	}
 
 	return result, nil
+}
+
+type Set map[int]struct{}
+
+func GraphAdjList(input string) (map[int]Set, error) {
+	input = strings.Trim(input, "\n")
+	lines := Lines(input)
+	graph := make(map[int]Set)
+	for _, line := range lines {
+		v := strings.Split(line, "->")
+		if len(v) != 2 {
+			return nil, errors.New(" `->` split had != 2 elements")
+		}
+		vt, err := strconv.Atoi(v[0])
+		if err != nil {
+			return nil, err
+		}
+		edges := strings.SplitSeq(v[1], ",")
+		for edge := range edges {
+			edgeInt, err := strconv.Atoi(edge)
+			if err != nil {
+				return nil, err
+			}
+			graph[vt][edgeInt] = struct{}{}
+		}
+	}
+	return graph, nil
 }
