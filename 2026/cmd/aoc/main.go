@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"aoc2026/internal/day05"
+	"aoc2026/internal/day06"
 )
 
 func main() {
@@ -31,13 +31,13 @@ func main() {
 	}
 
 	switch *day {
-	case 5:
-		p1, err := day05.Part1(string(data))
+	case 6:
+		p1, err := day06.Part1(string(data))
 		if err != nil {
 			panic(err)
 		}
 
-		p2, err := day05.Part2(string(data))
+		p2, err := day06.Part2(string(data))
 		if err != nil {
 			panic(err)
 		}
