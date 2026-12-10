@@ -4,6 +4,7 @@ package aocutil
 import (
 	"bufio"
 	"errors"
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -60,14 +61,24 @@ func ParseLines[T any](
 
 type Set map[int]struct{}
 
+func (s Set) Add(v int) {
+	s[v] = struct{}{}
+}
+
+func (s Set) Contains(v int) bool {
+	_, ok := s[v]
+	return ok
+}
+
 func GraphAdjList(input string) (map[int]Set, error) {
 	input = strings.Trim(input, "\n")
 	lines := Lines(input)
 	graph := make(map[int]Set)
 	for _, line := range lines {
-		v := strings.Split(line, "->")
+		v := strings.Split(line, "-")
 		if len(v) != 2 {
-			return nil, errors.New(" `->` split had != 2 elements")
+			fmt.Printf("%s -> %v\n", line, v)
+			return nil, errors.New(" `-` split had != 2 elements")
 		}
 		vt, err := strconv.Atoi(v[0])
 		if err != nil {
@@ -79,7 +90,16 @@ func GraphAdjList(input string) (map[int]Set, error) {
 			if err != nil {
 				return nil, err
 			}
-			graph[vt][edgeInt] = struct{}{}
+
+			if graph[edgeInt] == nil {
+				graph[edgeInt] = make(Set)
+			}
+
+			graph[edgeInt].Add(vt)
+			if graph[vt] == nil {
+				graph[vt] = make(Set)
+			}
+			graph[vt].Add(edgeInt)
 		}
 	}
 	return graph, nil
